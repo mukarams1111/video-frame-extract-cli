@@ -1,0 +1,14 @@
+# Sample video
+/sample.mp4
+
+# Extracted frames
+/frames_*/
+
+# Go build binaries
+*.exe
+*.out
+*.test
+
+# IDE
+.vscode/
+.idea/
