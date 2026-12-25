@@ -6,6 +6,7 @@ import (
 	"log"
 	"os"
 	"os/exec"
+	"path/filepath"
 	"strings"
 )
 
@@ -50,8 +51,18 @@ func main() {
 		os.Exit(1)
 	}
 
+	// output dir
+	baseName := filepath.Base(*videoInput)
+	cleanName := strings.TrimSuffix(baseName, filepath.Ext(baseName))
+	targetDir := fmt.Sprintf("frames_of_%s", cleanName)
+
+	if err := os.MkdirAll(targetDir, 0755); err != nil {
+		fmt.Printf("Error: Failed to create output folder '%s': %v\n", targetDir, err)
+		os.Exit(1)
+	}
+
 	fpsArg := fmt.Sprintf("fps=%.2f", targetFps)
-	outputPattern := fmt.Sprintf("frame_%%04d.%s", *formatInput)
+	outputPattern := filepath.Join(targetDir, fmt.Sprintf("frames_%%04d.%s", outputFormat))
 
 	cmd := exec.Command("ffmpeg",
 		"-i", *videoInput,
