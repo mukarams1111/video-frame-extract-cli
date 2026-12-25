@@ -1,6 +1,7 @@
 package main
 
 import (
+	"flag"
 	"fmt"
 	"log"
 	"os/exec"
@@ -8,10 +9,19 @@ import (
 
 func main() {
 
+	videoInput := flag.String("i", "sample.mp4", "Input video name or directory")
+	fpsInput := flag.Float64("fps", 1.0, "Number of frames per second")
+	formatInput := flag.String("format", "jpg", "Output format: JPG or PNG")
+
+	flag.Parse()
+
+	fpsArg := fmt.Sprintf("fps=%.2f", *fpsInput)
+	outputPattern := fmt.Sprintf("frame_%%04d.%s", *formatInput)
+
 	cmd := exec.Command("ffmpeg",
-		"-i", "sample.mp4",
-		"-vf", "fps=1",
-		"frame_%04d.jpg",
+		"-i", *videoInput,
+		"-vf", fpsArg,
+		outputPattern,
 	)
 
 	fmt.Println("Extracting frames ...")
